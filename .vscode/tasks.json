@@ -1,0 +1,75 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Configure Doom",
+      "type": "process",
+      "command": "${env:USERPROFILE}/.pico-sdk/cmake/v4.3.4/bin/cmake.exe",
+      "args": [
+        "--preset",
+        "pico"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build Doom",
+      "type": "process",
+      "command": "${env:USERPROFILE}/.pico-sdk/cmake/v4.3.4/bin/cmake.exe",
+      "args": [
+        "--build",
+        "--preset",
+        "pico"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "dependsOn": "Configure Doom"
+    },
+    {
+      "label": "Prepare Doom Image",
+      "type": "process",
+      "command": "${env:USERPROFILE}/.pico-sdk/cmake/v4.3.4/bin/cmake.exe",
+      "args": [
+        "--build",
+        "build/pico",
+        "--target",
+        "doom_image",
+        "--parallel",
+        "4"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "dependsOn": "Build Doom",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Doom",
+      "type": "process",
+      "command": "${env:USERPROFILE}/.pico-sdk/picotool/2.3.1/picotool/picotool.exe",
+      "args": [
+        "load",
+        "${workspaceFolder}/build/pico/doom_pico.uf2",
+        "-fx"
+      ],
+      "dependsOn": "Build Doom",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Doom (firmware + WAD)",
+      "type": "process",
+      "command": "${env:USERPROFILE}/.pico-sdk/picotool/2.3.1/picotool/picotool.exe",
+      "args": [
+        "load",
+        "${workspaceFolder}/build/pico/doom_complete.uf2",
+        "-fx"
+      ],
+      "dependsOn": "Prepare Doom Image",
+      "problemMatcher": []
+    }
+  ]
+}

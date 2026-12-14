@@ -1,0 +1,37 @@
+# Build output and local IDE state
+/build/
+/out/
+/.vs/
+**/x64/
+**/Debug/
+**/Release/
+*.vcxproj.user
+*.suo
+*.user
+*.obj
+*.o
+*.pdb
+*.ilk
+*.idb
+*.tlog/
+*.exe
+*.dll
+*.lib
+*.elf
+*.uf2
+*.map
+*.log
+__pycache__/
+*.py[cod]
+CMakeUserPresets.json
+imgui.ini
+.DS_Store
+Thumbs.db
+
+# Game data stays local
+*.[wW][aA][dD]
+*.[rR][oO][mM]
+/assets/*
+!/assets/.gitkeep
+# Cloned dependency; see README.md for the pinned checkout.
+/external/doomgeneric/
